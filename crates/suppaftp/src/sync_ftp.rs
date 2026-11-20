@@ -7,6 +7,9 @@ mod data_stream;
 mod tls;
 mod transfer_stream;
 
+#[cfg(all(test, feature = "secure", feature = "deprecated"))]
+mod implicit_socket_tests;
+
 use std::io::{BufRead, BufReader, Cursor, Read, copy};
 #[cfg(not(feature = "secure"))]
 use std::marker::PhantomData;
